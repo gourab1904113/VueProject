@@ -1,34 +1,36 @@
 <template>
   <div id="app">
-    <joke></joke>
+    <router-view>
+    </router-view>
+
     <!-- <product-one></product-one>
     <product-two></product-two> -->
   </div>
 </template>
 
 <script>
-import Joke from './components/Joke.vue'
-import productOne from './components/productOne.vue'
-import productTwo from './components/productTwo.vue'
+import Joke from "./components/Joke.vue";
+import addNewJoke from "./components/addNewJoke.vue";
+import productOne from "./components/productOne.vue";
+import productTwo from "./components/productTwo.vue";
 
 export default {
-  name: 'App',
+  name: "App",
   components: {
-    'joke': Joke,
-    'product-one': productOne,
-    'product-two': productTwo,
-
+    joke: Joke,
+    "add-new-joke": addNewJoke,
+    "product-one": productOne,
+    "product-two": productTwo,
   },
   data() {
     return {
-      message: 'hello'
-    }
+      message: "hello",
+    };
   },
   mounted() {
-  console.log('storemmm:', this.$store)
-}
-}
+    console.log("storemmm:", this.$store);
+  },
+};
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>

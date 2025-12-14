@@ -25,9 +25,7 @@
           </td>
 
           <td>
-            <button class="smallButton" v-on:click="editJoke(index)">
-              Edit
-            </button>
+            <router-link v-bind:to= "'/edit/'+index" >Edit</router-link>
             <button class="smallButton" v-on:click="deleteJoke(index)">
               Delete
             </button>
@@ -36,46 +34,7 @@
       </tbody>
     </table>
 
-    <div>
-      <form v-if="editing">
-        <label>input setup:</label>
-
-        <div>
-          <input
-            class="inputText"
-            type="text"
-            v-on:input="newFunction"
-            v-bind:value="setUp"
-          />
-        </div>
-
-        <label>input punchline:</label>
-        <input
-          class="inputText"
-          type="text"
-          v-model="punchLine"
-          value="punchLine"
-        />
-
-        <button class="smallButton" v-on:click="saveData">Save</button>
-        <button class="smallButton" v-on:click="cancel">Cancel</button>
-      </form>
-
-      <button class="addButton" v-on:click="addNewJoke">Add new joke</button>
-
-      <form v-if="adding">
-        <div>
-          <label>input setup:</label>
-
-          <input class="inputText" type="text" v-model="newSetUp" />
-
-          <label>input punchline:</label>
-          <input class="inputText" type="text" v-model="newPunchLine" />
-        </div>
-
-        <button class="smallButton" v-on:click="saveJoke">Submit</button>
-      </form>
-    </div>
+    <router-link to="/add">Add new joke</router-link>
   </div>
 </template>
 
@@ -85,37 +44,8 @@ export default {
     jokes() {
       return this.$store.state.jokes;
     },
-    editing() {
-      return this.$store.state.editing;
-    },
     editingIndex() {
       return this.$store.state.editingIndex;
-    },
-    setUp() {
-      return this.$store.state.setUp;
-    },
-    punchLine() {
-      return this.$store.state.punchLine;
-    },
-    adding() {
-      return this.$store.state.adding;
-    },
-
-    newSetUp: {
-      get() {
-        return this.$store.state.newSetUp;
-      },
-      set(value) {
-        this.$store.commit("updateSetUp", value);
-      },
-    },
-    newPunchLine: {
-      get() {
-        return this.$store.state.newPunchLine;
-      },
-      set(value) {
-        this.$store.commit("updatePunchLine", value);
-      },
     },
   },
   data() {
@@ -125,26 +55,8 @@ export default {
     addJoke() {
       this.$store.dispatch("addJoke");
     },
-    editJoke(index) {
-      this.$store.dispatch("editJoke", index);
-    },
-    saveData() {
-      this.$store.dispatch("saveData");
-    },
-    cancel() {
-      this.$store.dispatch("cancel");
-    },
-    addNewJoke() {
-      this.$store.dispatch("addNewJoke");
-    },
-    saveJoke() {
-      this.$store.dispatch("saveJoke");
-    },
     deleteJoke(index) {
       this.$store.dispatch("deleteJoke", index);
-    },
-    newFunction(event) {
-      this.$store.dispatch("newFunction", event.target.value);
     },
   },
 };

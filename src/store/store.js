@@ -81,8 +81,11 @@ export const store = new Vuex.Store({
     updateSetUp:(state, value)=>{
         state.newSetUp= value;
     },
-     updatePunchLine:(state, value)=>{
+    updateNewPunchLine:(state, value)=>{
         state.newPunchLine= value;
+    },
+    updatePunchLine:(state,value)=>{
+        state.punchLine = value;
     }
   },
   actions: {
