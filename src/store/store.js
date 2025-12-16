@@ -19,6 +19,7 @@ export const store = new Vuex.Store({
     adding: false,
     newSetUp: "",
     newPunchLine: "",
+    isDisable: false,
   },
   getters: {
     // saleProducts: (state) => {
@@ -32,11 +33,6 @@ export const store = new Vuex.Store({
     // },
   },
   mutations: {
-    // reducePrice: (state, payload) => {
-    //   state.products.forEach((product) => {
-    //     product.price -= payload;
-    //   });
-    // },
     addJoke: (state, payload) => {
       state.jokes.push(payload);
     },
@@ -78,27 +74,30 @@ export const store = new Vuex.Store({
     deleteJoke: (state, index) => {
       state.jokes.splice(index, 1);
     },
-    updateSetUp:(state, value)=>{
-        state.newSetUp= value;
+    updateSetUp: (state, value) => {
+      state.newSetUp = value;
     },
-    updateNewPunchLine:(state, value)=>{
-        state.newPunchLine= value;
+    updateNewPunchLine: (state, value) => {
+      state.newPunchLine = value;
     },
-    updatePunchLine:(state,value)=>{
-        state.punchLine = value;
-    }
+    updatePunchLine: (state, value) => {
+      state.punchLine = value;
+    },
+    makeDisable: (state) => {
+      state.isDisable = true;
+    },
+    makeVisible: (state) => {
+      state.isDisable = false;
+    },
   },
   actions: {
-    // reducePrice: (context, payload) => {
-    //   setTimeout(function () {
-    //     context.commit("reducePrice", payload);
-    //   }, 2);
-    // },
     addJoke: (context) => {
       axios
         .get("https://official-joke-api.appspot.com/random_joke")
         .then((response) => {
-          context.commit("addJoke", response.data);
+          setTimeout(function () {
+            context.commit("addJoke", response.data);
+          }, 2000);
         })
         .catch((error) => alert("Failed to fetch joke."));
     },
@@ -122,6 +121,9 @@ export const store = new Vuex.Store({
     },
     deleteJoke: (context, index) => {
       context.commit("deleteJoke", index);
+    },
+    makeDisable: (context) => {
+      context.commit("makeDisable");
     },
   },
 });

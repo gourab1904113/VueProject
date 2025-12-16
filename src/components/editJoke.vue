@@ -1,38 +1,48 @@
 <template>
   <div>
-    <button class="smallButton" v-on:click="editJoke">Edit Joke</button>
-     <router-link to="/" v-on:click="saveData">Home</router-link>
-    <form v-if="editing">
+    <router-link to="/">Home</router-link>
+    <form>
       <label>input setup:</label>
 
       <div>
-        <input
+        <custom-input
           class="inputText"
           type="text"
-          v-on:input="newFunction"
-          v-bind:value="setUp"
+          v-model="setUp"
         />
       </div>
 
       <label>input punchline:</label>
-      <input
+      <custom-input
         class="inputText"
         type="text"
         v-model="punchLine"
-        value="punchLine"
       />
-      <button class="smallButton" v-on:click="saveData">save</button>
-      <button class="smallButton" v-on:click="cancel">cancel</button>
+
+      <router-link to="/">
+        <small-button
+          class="smallButton"
+          v-on:click="saveData"
+          content="save"
+        ></small-button>
+      </router-link>
+
+      <router-link to="/">
+        <small-button
+          class="smallButton"
+          v-on:click="cancel"
+          content="cancel"
+        ></small-button>
+      </router-link>
     </form>
   </div>
 </template>
 
 <script>
+import smallButton from "./smallButton.vue";
+import input from "./input.vue";
 export default {
   computed: {
-    editing() {
-      return this.$store.state.editing;
-    },
     setUp() {
       return this.$store.state.setUp;
     },
@@ -50,10 +60,11 @@ export default {
       id: this.$route.params.id,
     };
   },
+  components: {
+    "small-button": smallButton,
+    "custom-input": input,
+  },
   methods: {
-    editJoke() {
-      this.$store.dispatch("editJoke", this.id);
-    },
     newFunction(event) {
       this.$store.dispatch("newFunction", event.target.value);
     },

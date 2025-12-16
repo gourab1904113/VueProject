@@ -1,28 +1,28 @@
 <template>
   <div>
-    <button class="addButton" v-on:click="addNewJoke">Add new joke</button>
-     <router-link to="/" v-on:click="saveData">Home</router-link>
-    <form v-if="adding">
+    <router-link to="/">Home</router-link>
+    <form>
       <div>
         <label>input setup:</label>
 
-        <input class="inputText" type="text" v-model="newSetUp" />
+        <custom-input class="inputText" type="text" v-model="newSetUp" />
 
         <label>input punchline:</label>
-        <input class="inputText" type="text" v-model="newPunchLine" />
+        <custom-input class="inputText" type="text" v-model="newPunchLine" />
       </div>
 
-      <button class="smallButton" v-on:click="saveJoke">Submit</button>
+      <router-link to="/">
+        <small-button class="smallButton" @click="saveJoke" content="Submit"></small-button>
+      </router-link>
     </form>
   </div>
 </template>
 
 <script>
+import smallButton from "./smallButton.vue";
+import input from  "./input.vue";
 export default {
   computed: {
-    adding() {
-      return this.$store.state.adding;
-    },
     newSetUp: {
       get() {
         return this.$store.state.newSetUp;
@@ -38,17 +38,18 @@ export default {
       set(value) {
         this.$store.commit("updateNewPunchLine", value);
       },
-    },
+    }
   },
   data() {
     return {};
   },
+  components: {
+    "small-button": smallButton,
+    "custom-input": input,
+  },
   methods: {
     saveJoke() {
       this.$store.dispatch("saveJoke");
-    },
-     addNewJoke() {
-      this.$store.dispatch("addNewJoke");
     },
   },
 };
@@ -68,28 +69,5 @@ export default {
   font-weight: bold;
   font-size: 15px;
   margin-bottom: 20px;
-}
-
-.smallButton {
-  background: green;
-  color: white;
-  border: 1px solid black;
-  width: 70px;
-  height: 25px;
-  cursor: pointer;
-  margin: 10px;
-  padding: 2px;
-  border-radius: 5px;
-  font-weight: bold;
-  font-size: 12px;
-  margin-bottom: 20px;
-}
-
-.inputText {
-  width: 500px;
-  height: 20px;
-  display: block;
-  font-size: 15px;
-  margin: 10px;
 }
 </style>
