@@ -11,7 +11,7 @@ import 'sweetalert2/dist/sweetalert2.min.css'
 
 Vue.use(VueSweetalert2)
 Vue.use(VueRouter);
-Vue.use(VueAxios, axios);
+// Vue.use(VueAxios, axios);
 Vue.use(Vuex);
 
 

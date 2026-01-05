@@ -46,9 +46,9 @@ export default {
 
 <style scoped>
 .largeButton {
-  background: tomato;
-  color: white;
-  border: 1px solid black;
+  background: rgb(248, 171, 135);
+  color: rgb(0, 0, 0);
+  border: 1px solid rgb(254, 249, 249);
   width: 200px;
   height: 30px;
   cursor: pointer;
